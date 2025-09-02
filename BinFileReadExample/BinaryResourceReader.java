@@ -31,36 +31,36 @@ public class BinaryResourceReader {
         this.raf = new RandomAccessFile(tempFile.toFile(), "r");
     }
 
-private static void printHexDump(byte[] data) {
-    int offset = 0;
-    int rowWidth = 16; // bytes per line
-
-    while (offset < data.length) {
-        // Print the offset
-        System.out.printf("%08X  ", offset);
-
-        // Print hex values
-        for (int i = 0; i < rowWidth; i++) {
-            if (offset + i < data.length) {
-                System.out.printf("%02X ", data[offset + i]);
-            } else {
-                System.out.print("   "); // padding for short lines
+    private static void printHexDump(byte[] data) {
+        int offset = 0;
+        int rowWidth = 16; // bytes per line
+    
+        while (offset < data.length) {
+            // Print the offset
+            System.out.printf("%08X  ", offset);
+    
+            // Print hex values
+            for (int i = 0; i < rowWidth; i++) {
+                if (offset + i < data.length) {
+                    System.out.printf("%02X ", data[offset + i]);
+                } else {
+                    System.out.print("   "); // padding for short lines
+                }
+                if (i == 7) System.out.print(" "); // extra space in the middle
             }
-            if (i == 7) System.out.print(" "); // extra space in the middle
+            System.out.println("");
+            // Print ASCII representation
+            /*System.out.print(" |");
+            for (int i = 0; i < rowWidth && offset + i < data.length; i++) {
+                byte b = data[offset + i];
+                char c = (b >= 32 && b <= 126) ? (char) b : '.';
+                System.out.print(c);
+            }
+            System.out.println("|");*/
+    
+            offset += rowWidth;
         }
-        System.out.println("");
-        // Print ASCII representation
-        /*System.out.print(" |");
-        for (int i = 0; i < rowWidth && offset + i < data.length; i++) {
-            byte b = data[offset + i];
-            char c = (b >= 32 && b <= 126) ? (char) b : '.';
-            System.out.print(c);
-        }
-        System.out.println("|");*/
-
-        offset += rowWidth;
     }
-}
 
     /**
      * Reads bytes from the resource at a specific offset.
