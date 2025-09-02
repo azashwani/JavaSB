@@ -95,12 +95,15 @@ public class BinaryResourceReader {
     public static void main(String[] args) {
         try {
             BinaryResourceReader reader = new BinaryResourceReader("/data/meta/metaData.bin");
-            byte[] chunk1 = reader.read(0, 256);
-            printHexDump(chunk1);
+
+            byte[] chunk1 = reader.read(0, 8);
             System.out.println("Read " + chunk1.length + " bytes.");
-            byte[] chunk2 = reader.read(256, 256);
+            printHexDump(chunk1);
+
+            byte[] chunk2 = reader.read(0x3f8, 8);
             System.out.println("Read " + chunk2.length + " bytes.");
             printHexDump(chunk2);
+
             reader.close();
         } catch (IOException e) {
             e.printStackTrace();
